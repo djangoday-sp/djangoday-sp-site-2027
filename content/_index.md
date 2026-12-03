@@ -18,8 +18,12 @@ socials:
 links:
   - href: "https://sp.djangoday.com.br/apoie?utm_source=djangodaysp2027"
     icon: "fas fa-hand-holding-heart"
-    title: "Plano de Apoio e Patrocínio"
+    title: "Plano de Apoio e Patrocínio (pt-br)"
     description: "Veja como sua empresa pode participar"
+  - href: "https://sp.djangoday.com.br/sponsors?utm_source=djangodaysp2027"
+    icon: "fas fa-hand-holding-heart"
+    title: "Sponsorship Prospectus (en-us)"
+    description: "Partner with us and support the community"
   - href: "https://www.instagram.com/djangoday.sp/"
     icon: "fab fa-instagram"
     title: "Siga-nos no Instagram"
