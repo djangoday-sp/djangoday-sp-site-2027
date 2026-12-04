@@ -1,0 +1,161 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Django Day São Paulo - 2027</title>
+<style>
+  @page { size: A4; margin: 18mm 18mm 20mm; }
+
+  :root {
+    --verde: #092E20;
+    --verde-claro: #44B78B;
+    --verde-bg: #EEF7F2;
+    --texto: #1F2A25;
+    --suave: #5B6B63;
+    --linha: #D5E3DB;
+    --ph: #FFF3C4;
+  }
+
+  * { box-sizing: border-box; }
+  body {
+    margin: 0;
+    background: #E9ECEA;
+    color: var(--texto);
+    font: 10.5pt/1.55 "Inter", "Segoe UI", system-ui, -apple-system, sans-serif;
+  }
+  .pagina {
+    width: 210mm;
+    min-height: 297mm;
+    margin: 12mm auto;
+    padding: 18mm;
+    background: #fff;
+    box-shadow: 0 2px 12px rgba(0,0,0,.08);
+  }
+  @media print {
+    body { background: #fff; font-size: 9.6pt; line-height: 1.45; }
+    h2 { margin: 14px 0 6px; }
+    .numeros { margin: 10px 0 4px; }
+    .nivel { padding: 10px; }
+    .nivel .valor { margin: 4px 0 6px; }
+    table.comp { margin-top: 8px; }
+    table.comp th, table.comp td { padding: 4px 6px; }
+    .pagina { margin: 0; padding: 0; box-shadow: none; width: auto; min-height: auto; page-break-after: always; }
+    .pagina:last-child { page-break-after: auto; }
+    .ph { background: none !important; outline: 1px dashed #C9A400; }
+  }
+
+  h1, h2, h3 { color: var(--verde); line-height: 1.2; }
+  h1 { font-size: 22pt; white-space: nowrap; margin: 0; letter-spacing: -.5px; }
+  h2 { font-size: 13pt; margin: 22px 0 8px; padding-bottom: 4px; border-bottom: 2px solid var(--verde-claro); }
+  h3 { font-size: 11pt; margin: 0 0 4px; }
+  p { margin: 0 0 10px; }
+  ul { margin: 0 0 10px; padding-left: 18px; }
+  li { margin-bottom: 3px; }
+  a { color: var(--verde); }
+
+  /* Placeholder para preencher */
+  .ph { background: var(--ph); padding: 0 3px; border-radius: 2px; }
+
+  /* Cabeçalho */
+  .topo {
+    display: flex; justify-content: space-between; align-items: flex-end; gap: 20px;
+    padding-bottom: 14px; border-bottom: 4px solid var(--verde); margin-bottom: 18px;
+  }
+  .topo .marca { display: flex; align-items: center; gap: 14px; }
+  .topo .marca img { width: 64px; height: 64px; border-radius: 10px; }
+  .redes { list-style: none; padding: 0; margin: 6px 0 0; font-size: 9.5pt; }
+  .redes li { margin-bottom: 2px; }
+  .redes b { display: inline-block; width: 72px; color: var(--suave); font-weight: 600; }
+  .topo .sub { color: var(--verde-claro); font-weight: 600; font-size: 11pt; margin-top: 4px; }
+  .topo .meta { text-align: right; white-space: nowrap; font-size: 9.5pt; color: var(--suave); }
+  .topo .meta strong { color: var(--verde); display: block; font-size: 10.5pt; }
+
+  /* Números */
+  .numeros { display: grid; grid-template-columns: repeat(4, 1fr); gap: 8px; margin: 16px 0 6px; }
+  .numeros div { background: var(--verde-bg); border-radius: 6px; padding: 10px 8px; text-align: center; }
+  .numeros b { display: block; font-size: 18pt; color: var(--verde); line-height: 1.1; }
+  .numeros span { font-size: 8.5pt; color: var(--suave); }
+
+  .duas { display: grid; grid-template-columns: 1fr 1fr; gap: 18px; }
+
+  /* Níveis */
+  .niveis { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; margin-top: 10px; }
+  .nivel { border: 1px solid var(--linha); border-radius: 8px; padding: 14px 12px; display: flex; flex-direction: column; }
+  .nivel.destaque { border: 2px solid var(--verde); }
+  .nivel .nome { font-weight: 700; color: var(--verde); font-size: 12pt; }
+  .nivel .cotas { font-size: 8.5pt; color: var(--suave); text-transform: uppercase; letter-spacing: .4px; }
+  .nivel .valor { font-size: 16pt; font-weight: 700; margin: 8px 0 10px; color: var(--texto); }
+  .nivel ul { font-size: 9.5pt; padding-left: 16px; margin: 0; }
+
+  table.comp { width: 100%; border-collapse: collapse; font-size: 9.5pt; margin-top: 14px; }
+  table.comp th, table.comp td { border-bottom: 1px solid var(--linha); padding: 6px 6px; text-align: center; }
+  table.comp th:first-child, table.comp td:first-child { text-align: left; }
+  table.comp thead th { color: var(--verde); font-weight: 700; border-bottom: 2px solid var(--verde); }
+
+  .nota { font-size: 6pt; color: var(--suave); }
+  .caixa { background: var(--verde-bg); border-left: 4px solid var(--verde-claro); padding: 10px 14px; border-radius: 0 6px 6px 0; margin: 12px 0; }
+
+  .org { display: grid; grid-template-columns: repeat(4, 1fr); gap: 12px; }
+  .org div { border-top: 3px solid var(--verde-claro); padding-top: 8px; font-size: 9.5pt; }
+  .comunidades { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; font-size: 9pt; color: var(--suave); }
+  .comunidades b { display: block; color: var(--verde); font-size: 10pt; margin-bottom: 2px; }
+  .logo-slot { height: 52px; display: flex; align-items: center; justify-content: flex-start; margin-bottom: 6px; }
+  .logo-slot img { max-height: 46px; max-width: 80%; }
+  .org b { color: var(--verde); font-size: 10.5pt; display: block; }
+
+  .contato { display: grid; grid-template-columns: 1fr 1fr; gap: 18px; background: var(--verde-bg); border-radius: 8px; padding: 14px 16px; }
+  .contato p { margin: 0; }
+  .contato .redes { margin: 0; }
+  .rodape { margin-top: 24px; padding-top: 10px; border-top: 1px solid var(--linha); font-size: 8.5pt; color: var(--suave); display: flex; justify-content: space-between; }
+</style>
+<script defer src="https://umami.rocha.dev.br/script.js" data-website-id="5f0fd729-ce5f-4734-a011-4604b36fc0af"></script>
+</head>
+<body>
+
+<!-- ============ PÁGINA 1 ============ -->
+<section class="pagina">
+  <header class="topo">
+    <div class="marca">
+      <img src="/images/django-day-sp.png" alt="Logo Django Day São Paulo">
+      <div>
+        <h1>Django Day São Paulo</h1>
+        <div class="sub">Código De Conduta</div>
+      </div>
+    </div>
+  </header>
+
+  <p>O <strong>Django Day São Paulo</strong> é um ambiente amistoso, de convivência harmoniosa, inclusivo e livre de intimidações, onde todas as pessoas são bem-vindas e a civilidade é exigida.</p>
+
+  <p>Para garantir um ambiente com essas qualidades, a organização do evento conta com uma <strong>Equipe de Resposta</strong>. Portanto:</p>
+
+  <ul>
+    <li>Não é tolerado nenhum tipo de assédio, discriminação inapropriada ou humilhação pública;</li>
+    <li>Não é tolerado o descumprimento das leis brasileiras;</li>
+    <li><strong>Toda pessoa presente no evento (organizadora, participante, voluntária, palestrante, patrocinadora, fornecedora de serviços, etc.), independentemente do seu papel, está sujeita a estas regras;</strong></li>
+    <li>Todo material e ações de divulgação dos patrocinadores do evento deve respeitar estas regras.</li>
+  </ul>
+
+  <p>Desta forma, entendemos que:</p>
+
+  <ul>
+    <li>Assédio é a ação de insistir, perseguir ou coagir outra pessoa a um comportamento involuntário.</li>
+    <li>Discriminação inapropriada é o ato de separar, injuriar ou humilhar alguém, promovendo sua exclusão por um atributo particular.</li>
+    <li>Humilhação pública é o ato de submeter, rebaixar, ridicularizar ou promover o vexame de alguém publicamente.</li>
+  </ul>
+    
+  <p>O público-alvo do evento também pode incluir crianças e adolescentes, por isso buscamos manter um ambiente apropriado para todas as faixas etárias. Sendo assim, linguagem e imagens sexualizadas não são adequadas para palestras e ações promocionais de patrocinadores.</p>
+
+  <p>Se você se sentiu assediado, discriminado indevidamente ou humilhado, ou presenciou alguma dessas atitudes, por favor, entre em contato com a <strong>Equipe de Resposta</strong>.</p>
+
+  <p>Havendo um relato de violação destes princípios, a <strong>Equipe de Resposta</strong> realizará a devida análise e, quando necessário, tomará as ações para impedir a reincidência. Estas ações podem, mas não se restringem nem implicam em ir desde uma conversa em busca da retratação até um convite para se retirar do evento por tempo indeterminado.</p>
+
+  <footer class="rodape">
+    <span>Este <strong>Código de Conduta</strong> é baseado no
+    <a href="https://apyb.python.org.br/pythonbrasil/cdc/">Código de Conduta da Python Brasil</a>,
+    mantido pela APyB.</span>
+  </footer>
+</section>
+
+</body>
+</html>
