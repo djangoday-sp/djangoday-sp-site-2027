@@ -60,9 +60,9 @@ about:
 
 sponsors:
   title: Apoio e Patrocínio
-  ouro:
-    - heading: FIAP
-      image: images/fiap.png
-      url: https://www.fiap.com.br/?utm_source=djangodaysp2027
+  prata:
+    - heading: Django Software Foundation
+      image: images/dsf.png
+      url: https://www.djangoproject.com/foundation/?utm_source=djangodaysp2027
 
 ---
